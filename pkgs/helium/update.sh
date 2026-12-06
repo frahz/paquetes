@@ -11,9 +11,8 @@ if [[ -z "$latest_version" || "$latest_version" == "null" ]]; then
   exit 1
 fi
 
-url="https://github.com/imputnet/helium-linux/releases/download/${latest_version}/helium-${latest_version}-x86_64.AppImage"
-hash="$(nix-prefetch-url --type sha256 "$url")"
-sri_hash="$(nix hash convert --hash-algo sha256 --to sri "$hash")"
+url="https://github.com/imputnet/helium-linux/releases/download/${latest_version}/helium-${latest_version}-x86_64_linux.tar.xz"
+sri_hash="$(nix --extra-experimental-features nix-command store prefetch-file --json "$url" | jq -er '.hash')"
 file="pkgs/helium/package.nix"
 old_version="${UPDATE_NIX_OLD_VERSION:-$(grep -oP '(?<=version = ")[^"]+' "$file" | head -n1)}"
 old_hash="$(grep -oP '(?<=hash = ")[^"]+' "$file" | head -n1)"
