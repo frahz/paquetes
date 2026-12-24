@@ -10,15 +10,15 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "single-file-cli";
-  version = "2.38.2";
+  version = "2.39.0";
 
   src = fetchFromGitHub {
     owner = "gildas-lormeau";
     repo = "single-file-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-817NOeD0yeuFb4PhnmWJ4+MSXZ1PaB6CCoa0VJZE0cM=";
+    hash = "sha256-3m43WVdfciWS5/XFx48P0WqjLKHqz0Z/djs0W87xr6g=";
   };
-  npmDepsHash = "sha256-g2GwphEknVX89L1Vi/VSIn/AwYGnmgq/ysp4yPb3l80=";
+  npmDepsHash = "sha256-FMTAJq1ht/J2OfKQxjN4J/7GVRJr2jEeSIG8uYG0ebY=";
 
   dontNpmBuild = true;
 
